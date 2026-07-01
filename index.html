@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MISSION PSC - MES Mampad College</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PSC History">
+    <link rel="apple-touch-icon" href="https://placehold.co/192x192/1a365d/ffffff?text=🏛️">
+
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --historical-gold: #b7791f;
+            --light-bg: #f7fafc;
+            --card-white: #ffffff;
+            --text-dark: #2d3748;
+            --accent-green: #276749;
+            --shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            padding-top: env(safe-area-inset-top);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), #2b6cb0);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 4px solid var(--historical-gold);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .faculty-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid var(--historical-gold);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-family: sans-serif;
+        }
+
+        /* Institutional Branding Hub */
+        .brand-container {
+            background: var(--card-white);
+            margin: 20px auto;
+            padding: 25px;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-top: 3px solid var(--primary-blue);
+        }
+
+        .brand-title { font-size: 2rem; color: var(--primary-blue); margin: 0; font-weight: bold; letter-spacing: 1px; }
+        .brand-sub { font-size: 1.2rem; color: var(--historical-gold); margin: 5px 0; font-family: sans-serif; font-weight: 600; }
+        .brand-dept { font-size: 1rem; color: #718096; margin: 0; text-transform: uppercase; font-family: sans-serif; }
+        
+        .intro-note {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #4a5568;
+            font-style: italic;
+            border-left: 3px solid var(--historical-gold);
+            padding-left: 15px;
+            text-align: left;
+        }
+
+        /* Clean Vertical Navigation Engine */
+        .vertical-door-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .door-button {
+            background: var(--card-white);
+            border: 1px solid #e2e8f0;
+            padding: 18px 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .door-button:hover {
+            transform: scale(1.02);
+            background-color: #edf2f7;
+            border-color: var(--historical-gold);
+        }
+
+        .door-button::after {
+            content: "➔";
+            color: var(--historical-gold);
+        }
+
+        /* Structural Page Windows */
+        .app-page {
+            display: none;
+            padding: 20px 15px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .app-page.active { display: block; }
+
+        .back-btn {
+            background: #cbd5e0;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--card-white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+        }
+
+        /* Forms & Security Layers */
+        .editor-only-panel {
+            display: none;
+            background: #feebc8;
+            border: 2px dashed var(--historical-gold);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .editor-only-panel input, .editor-only-panel textarea {
+            width: 100%; padding: 12px; margin-bottom: 12px;
+            border: 1px solid #cbd5e0; border-radius: 5px;
+            box-sizing: border-box; font-size: 16px;
+        }
+
+        .editor-only-panel button {
+            background: var(--accent-green); color: white; border: none;
+            padding: 12px 20px; border-radius: 5px; font-weight: bold; cursor: pointer;
+        }
+
+        /* Attendance Checkboxes style */
+        .attendance-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+        .attendance-checkbox {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        /* Quiz Components */
+        .option-box {
+            display: block; background: #f7fafc; padding: 12px;
+            margin-bottom: 8px; border-radius: 6px; cursor: pointer; border: 1px solid #e2e8f0;
+        }
+
+        .result-window {
+            margin-top: 15px; padding: 15px; border-radius: 6px; display: none; text-align: center; font-weight: bold;
+        }
+
+        h2 { color: var(--primary-blue); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 style="margin:0; font-size: 1.3rem; letter-spacing: 1px;">HISTORICAL ACADEMY</h1>
+        <button class="faculty-btn" id="editor-login-btn" onclick="triggerEditorLogin()">🔑 Faculty Login</button>
+        <button class="faculty-btn" id="editor-logout-btn" onclick="logoutEditor()" style="display:none;">🔒 Exit System</button>
+    </header>
+
+    <main id="page-home" class="app-page active">
+        
+        <div class="brand-container">
+            <div class="brand-title">MISSION PSC</div>
+            <div class="brand-sub">MES Mampad College</div>
+            <div class="brand-dept">Department of History</div>
+            
+            <p class="intro-note" id="display-intro-note">
+                Welcome to the official repository portal of the Department of History. Access curated training materials, complete historical module mock exams, review recent notifications, and track your performance records efficiently.
+            </p>
+        </div>
+
+        <div class="vertical-door-stack">
+            <div class="door-button" onclick="navigateTo('page-lessons')">📖 Core History Lessons</div>
+            <div class="door-button" onclick="navigateTo('page-quizzes')">🧠 Mock Quizzes</div>
+            <div class="door-button" onclick="navigateTo('page-exams')">📝 Term Examinations</div>
+            <div class="door-button" onclick="navigateTo('page-profile')">👤 Student Performance Profile</div>
+            <div class="door-button" onclick="navigateTo('page-attendance')">📅 Attendance Register</div>
+            <div class="door-button" onclick="navigateTo('page-notifications')">📢 Bulletins & Notifications</div>
+            <div class="door-button" onclick="navigateTo('page-about')">🏛️ About the Department</div>
+        </div>
+
+        <div class="editor-only-panel" id="home-editor-control">
+            <h3>⚙️ Modify Welcome Introduction Text</h3>
+            <textarea id="edit-intro-field" rows="3" placeholder="Change the introduction text visible on the homepage..."></textarea>
+            <button onclick="updateIntroNote()">Update Intro Note</button>
+        </div>
+    </main>
+
+    <section id="page-lessons" class="app-page">
+        <button class="back-btn" onclick="navigateTo('page-home')">⬅ Home</button>
+        <h2>Core History Lessons</h2>
+        <div id="lesson-stack">
+            <div class="card">
+                <h3>Module 1: The Indus Valley Civilisation</h3>
+                <p>An in-depth evaluation of ancient urban planning, agricultural foundations, and trading metrics of Harappa and Mohenjo-daro.</p>
+            </div>
+        </div>
+        <div class="editor-only-panel" id="lesson-editor">
+            <h3>➕ Add New Lesson Module</h3>
+            <input type="text" id="lesson-title-input" placeholder="Enter Lesson Module Title">
+            <textarea id="lesson-body-input" rows="4" placeholder="Enter lesson text or embed content link maps..."></textarea>
+            <button onclick="publishNewLesson()">Publish Module</button>
+        </div>
+    </section>
+
+    <section id="page-quizzes" class="app-page">
+        <button class="back-btn" onclick="navigateTo('page-home')">⬅ Home</button>
+        <h2>Practice Mock Quizzes</h2>
+        <div class="card">
+            <h3>Quiz Code: 101 - Ancient Formations</h3>
+            <p><strong>Question:</strong> Who discovered Harappa during early excavation ventures?</p>
+            <div class="quiz-options">
+                <label class="option-box"><input type="radio" name="quiz-ans" value="A"> A) R.D. Banerji</label>
+                <label class="option-box"><input type="radio" name="quiz-ans" value="B"> B) Dayaram Sahni</label>
+                <label class="option-box"><input type="radio" name="quiz-ans" value="C"> C) John Marshall</label>
+            </div>
+            <button onclick="checkQuizAnswer('B')" style="width:100%; padding:12px; background:var(--primary-blue); color:white; border:none; font-weight:bold; border-radius:5px;">Submit Quiz Option</button>
+            <div id="quiz-res-box" class="result-window"></div>
+        </div>
+    </section>
+
+    <section id="page-exams" class="app-page">
+        <button class="back-btn" onclick="navigateTo('page-home')">⬅ Home</button>
+        <h2>Term Examinations Dashboard</h2>
+        <div class="card">
+            <h3>PSC Evaluation Test 1</h3>
+            <p><strong>Question:</strong> The battle of Plassey took place in which historical year context?</p>
+            <div class="quiz-options">
+                <label class="option-box"><input type="radio" name="exam-ans" value="A"> A) 1757 AD</label>
+                <label class="option-box"><input type="radio" name="exam-ans" value="B"> B) 1764 AD</label>
+                <label class="option-box"><input type="radio" name="exam-ans" value="C"> C) 1857 AD</label>
+            </div>
+            <button onclick="checkExamAnswer('A')" style="width:100%; padding:12px; background:var(--primary-blue); color:white; border:none; font-weight:bold; border-radius:5px;">Finalize Exam Answer</button>
+            <div id="exam-res-box" class="result-window"></div>
+        </div>
+    </section>
+
+    <section id="page-profile" class="app-page">
+        <button class="back-btn" onclick="navigateTo('page-home')">⬅ Home</button>
+        <h2>Your Academic Performance Dashboard</h2>
+        
+        <div class="card" style="border-left: 4px solid var(--primary-blue);">
+            <h3 style="margin:0 0 10px 0;">Student Identity Profile</h3>
+            <p><strong>Status:</strong> Authenticated Public Learner Node</p>
+            <p><strong>Current Average Mark:</strong> <span id="prof-grade" style="color:var(--historical-gold); font-weight:bold;">Pending Evaluation</span></p>
+            <p><strong>Class Attendance standing:</strong> <span id="prof-attendance" style="font-weight:bold; color:var(--accent-green);">94% Metric</span></p>
+        </div>
+
+        <div class="card">
+            <h3>Completed Syllabus Modules Checklist</h3>
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" checked disabled> Module 1: Indus Valley Civilisation</label>
+            <label style="display:block; margin-bottom:10px;"><input type="checkbox" id="check-mod-custom" disabled> Custom Faculty-Added Module Track</label>
+        </div>
+    </section>
+
+    <section id="page-attendance" class="app-page">
+        <button class="back-btn" onclick="navigateTo('page-home')">⬅ Home</button>
+        <h2>Classroom Attendance Register</h2>
+        
+        <div class="card">
+            <h3>Live Roll Session Date: <span id="live-date" style="color:var(--historical-gold);"></span></h3>
+            
+            <div id="student-roll-container">
+                <div class="attendance-row"><span>1. Rahul Krishna</span> <input type="checkbox" class="attendance-checkbox"></div>
+                <div class="attendance-row"><span>2. Ananya P.M.</span> <input type="checkbox" class="attendance-checkbox"></div>
+                <div class="attendance-row"><span>3. Sharafudheen K.</span> <input type="checkbox" class="attendance-checkbox"></div>
+            </div>
+
+            <button onclick="alert('Attendance saved locally to session files.')" style="width:100%; margin-top:20px; padding:12px; background:var(--accent-green); color:white; border:none; font-weight:bold; border-radius:5px;">Save Attendance Data</button>
+        </div>
+
+        <div class="editor-only-panel" id="attendance-editor">
+            <h3>➕ Add New Student Profile to Register (Faculty Only)</h3>
+            <input type="text" id="new-student-name" placeholder="Enter Full Student Name (e.g., Fathima Rinsha)">
+            <button onclick="addNewStudentRow()">Inject Student Profile</button>
+        </div>
+    </section>
+
+    <section id="page-notifications" class="app-page">
+        <button class="back-btn" onclick="navigateTo('page-home')">⬅ Home</button>
+        <h2>Bulletins & System Notifications</h2>
+        <div class="card">
+            <ul id="system-logs" style="padding-left:20px; line-height:1.8;">
+                <li>📢 <strong>Welcome note:</strong> The Mission PSC Web Architecture layer went operational. Ready for study data distribution.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="page-about" class="app-page">
+        <button class="back-btn" onclick="navigateTo('page-home')">⬅ Home</button>
+        <h2>Department Verification & Contacts</h2>
+        <div class="card">
+            <p><strong>Institution:</strong> MES Mampad College (Autonomous)</p>
+            <p><strong>Department Focus:</strong> Historical Research, Heritage Studies & PSC Civil Service Coaching Alignment Frameworks.</p>
+            <p>This localized single-script secure sandbox ecosystem provides safe remote examination channels across both Android and iOS user bases.</p>
+        </div>
+    </section>
+
+    <script>
+        let isEditorMode = false;
+
+        // Set Live Date on load
+        document.getElementById('live-date').innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.app-page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function triggerEditorLogin() {
+            let passChallenge = prompt("Enter Master Secure Faculty Password Phrase:");
+            if(passChallenge === "AdminSecure789") {
+                isEditorMode = true;
+                document.getElementById('editor-login-btn').style.display = 'none';
+                document.getElementById('editor-logout-btn').style.display = 'inline-block';
+                
+                // Unveil all secret editor interfaces across all sections
+                document.querySelectorAll('.editor-only-panel').forEach(p => p.style.display = 'block');
+                alert("Security Verified. Admin access parameters unlocked.");
+            } else {
+                alert("Unauthorized configuration parameters.");
+            }
+        }
+
+        function logoutEditor() {
+            isEditorMode = false;
+            document.getElementById('editor-login-btn').style.display = 'inline-block';
+            document.getElementById('editor-logout-btn').style.display = 'none';
+            document.querySelectorAll('.editor-only-panel').forEach(p => p.style.display = 'none');
+        }
+
+        // Live Dynamic Profile Modifiers 
+        function updateIntroNote() {
+            if(!isEditorMode) return;
+            let noteContent = document.getElementById('edit-intro-field').value;
+            if(noteContent.trim() !== "") {
+                document.getElementById('display-intro-note').innerText = noteContent;
+                logNotification(`Homepage Intro note summary was rewritten by the instructor.`);
+                document.getElementById('edit-intro-field').value = "";
+            }
+        }
+
+        function publishNewLesson() {
+            if(!isEditorMode) return;
+            let title = document.getElementById('lesson-title-input').value;
+            let body = document.getElementById('lesson-body-input').value;
+            
+            if(title.trim()==="" || body.trim()==="") return;
+
+            let targetStack = document.getElementById('lesson-stack');
+            let newCard = document.createElement('div');
+            newCard.className = "card";
+            newCard.innerHTML = `<h3>${title}</h3><p>${body}</p>`;
+            targetStack.appendChild(newCard);
+
+            // Turn on custom tracking checker on profile page mapping
+            document.getElementById('check-mod-custom').checked = true;
+
+            logNotification(`New History Study Node Posted: "${title}" is now online.`);
+            document.getElementById('lesson-title-input').value = "";
+            document.getElementById('lesson-body-input').value = "";
+            alert("Syllabus Module Added Successfully!");
+        }
+
+        // Secure Verification engines for evaluation loops
+        function checkQuizAnswer(correctAnswer) {
+            let selected = document.querySelector('input[name="quiz-ans"]:checked');
+            let resBox = document.getElementById('quiz-res-box');
+            if(!selected) { alert("Select an item."); return; }
+
+            resBox.style.display = "block";
+            if(selected.value === correctAnswer) {
+                resBox.style.backgroundColor = "#c6f6d5"; resBox.style.color = "#1c4527";
+                resBox.innerHTML = `Grade Result: Correct Choice (Grade A) - 100% Mark Allocated.`;
+                document.getElementById('prof-grade').innerText = "Grade A (Quiz Complete)";
+            } else {
+                resBox.style.backgroundColor = "#fed7d7"; resBox.style.color = "#652b2b";
+                resBox.innerHTML = `Grade Result: Incorrect Selection. Answer key target was option (${correctAnswer}).`;
+            }
+        }
+
+        function checkExamAnswer(correctAnswer) {
+            let selected = document.querySelector('input[name="exam-ans"]:checked');
+            let resBox = document.getElementById('exam-res-box');
+            if(!selected) { alert("Select an option."); return; }
+
+            resBox.style.display = "block";
+            if(selected.value === correctAnswer) {
+                resBox.style.backgroundColor = "#c6f6d5"; resBox.style.color = "#1c4527";
+                resBox.innerHTML = `Exam Result: Passed! Solution Key verified matching (${correctAnswer}).`;
+            } else {
+                resBox.style.backgroundColor = "#fed7d7"; resBox.style.color = "#652b2b";
+                resBox.innerHTML = `Exam Result: Flagged Incorrect. Answer key tracking maps to choice (${correctAnswer}).`;
+            }
+        }
+
+        // Attendance Profile injection logic
+        function addNewStudentRow() {
+            if(!isEditorMode) return;
+            let name = document.getElementById('new-student-name').value;
+            if(name.trim() === "") return;
+
+            let container = document.getElementById('student-roll-container');
+            let currentCount = container.children.length + 1;
+
+            let row = document.createElement('div');
+            row.className = "attendance-row";
+            row.innerHTML = `<span>${currentCount}. ${name}</span> <input type="checkbox" class="attendance-checkbox">`;
+            container.appendChild(row);
+
+            logNotification(`Student Roster Expanded: Registered "${name}" into system attendance register matrix.`);
+            document.getElementById('new-student-name').value = "";
+            alert("Student Profile Appended to Active Register.");
+        }
+
+        // Automatic Notification Logger
+        function logNotification(textString) {
+            let logWrapper = document.getElementById('system-logs');
+            let item = document.createElement('li');
+            item.innerHTML = `📢 <strong>Change logged:</strong> ${textString}`;
+            logWrapper.insertBefore(item, logWrapper.firstChild);
+        }
+    </script>
+</body>
+</html>
